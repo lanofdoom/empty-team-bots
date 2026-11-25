@@ -1,30 +1,42 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>kleinpa/renovate-config"],
+  "extends": [
+    "config:recommended"
+  ],
+  "schedule": [
+    "* * 1-3 * *"
+  ],
+  "prHourlyLimit": 0,
   "automerge": true,
   "automergeType": "branch",
   "dependencyDashboard": true,
   "postUpgradeTasks": {
-    "commands": ["bazelisk mod deps"],
-    "executionMode": "branch"
+    "commands": [
+      "bazelisk mod deps"
+    ],
+    "executionMode": "branch",
+    "fileFilters": [
+      "MODULE.bazel.lock"
+    ]
   },
   "packageRules": [
     {
-      "description": "Group build-tool dependencies into a single monthly update",
-      "matchPackageNames": [
-        "bazel_skylib",
-        "platforms",
-        "rules_cc",
-        "rules_pkg"
-      ],
-      "groupName": "build-tools",
-      "schedule": ["on the first day of the month"]
+      "groupName": "dev-tools",
+      "matchManagers": [
+        "bazelisk",
+        "devcontainer",
+        "github-actions",
+        "terraform"
+      ]
     },
     {
-      "description": "Group build-tool dependencies into a single monthly update",
-      "matchManagers": ["github-actions", "bazelisk"],
-      "groupName": "build-tools",
-      "schedule": ["on the first day of the month"]
+      "groupName": "dev-tools",
+      "matchManagers": [
+        "bazel-module"
+      ],
+      "matchDepTypes": [
+        "bazel_dep"
+      ]
     }
   ]
 }
