@@ -10,7 +10,7 @@ bazel_dep(name = "rules_sourcemod")
 
 git_override(
     module_name = "rules_sourcemod",
-    commit = "ddea9a621b38f454ccc83400b397bbff659251b6",
+    commit = "427b249475625f327f5e40e805128922f4da1729",
     remote = "https://github.com/kleinpa/rules_sourcemod.git",
 )
 
